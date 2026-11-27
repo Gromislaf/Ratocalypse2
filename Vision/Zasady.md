@@ -27,19 +27,29 @@ Plik *Wdrożony* nie jest edytowany — źródłem prawdy jest specyfikacja.
 > Do uzupełnienia w pierwszej sesji `/wizja`. Dopóki są puste, `adwokat` nie ocenia tonu ani stylu.
 
 ### Filary designu
-<!-- 3–5 zdań: czym ta gra jest. Kopia w Vision/GDD.md. -->
+1. **Ciężkie tempo akcji.** Hack'n'slash w stylu Diablo — walcz, łup, przeżyj. Każde działanie ma wagę i konsekwencję.
+2. **Asymetryczny świat.** Dwie cywilizacje z własną logiką — żadna nie jest czystym złem. Konflikt wynika z interesów, nie ze złej natury.
+3. **Nauka zamiast magii.** Każdy element świata ma przyczynę: biologię, chemię, historię. Tajemnica jest do odkrycia, nie do zaakceptowania jako magia.
+4. **Powaga z czarnym humorem.** Klimat postapokaliptyczny na serio, groteska jako kontrast — nie parodia. Ikony z płytek drukowanych są śmiertelnie poważne dla tych, którzy je noszą.
+5. **Loot opowiada historię.** Przedmioty mają kontekst — elaborowana łuska jest cenniejsza niż złoto, bo wiadomo, skąd pochodzi.
 
 ### Ton
-<!-- np. mroczny / groteskowy / z humorem — i w jakich proporcjach -->
+Poważne postapokaliptyczne realia z groteską i czarnym humorem — bez zamieniania historii w parodię. Między mrocznym grimdark (klimat Diablo) a dynamiczną akcją (tempo Torchlight): ciężar i energia jednocześnie. W estetyce delikatny steampunk: nie clean Victorian, lecz zardzewiały, sklejony, przeżyty.
 
 ### Tematy
-<!-- o czym ta historia jest pod spodem -->
+- Asymetria wiedzy i liczebności — kto ma rację, zależy od perspektywy.
+- Co znaczy być cywilizowanym — ludzie i szczury zadają to samo pytanie, nie wiedząc o sobie.
+- Ciężar martwej technologii — przeszłość jest cenna, zawodna i niezrozumiana.
+- Przetrwanie jako wybór: ratować siebie czy coś większego.
 
 ### Granice
-<!-- czego w tej grze nie ma -->
+- **Brak magii.** Wszystko ma wyjaśnienie naukowe lub technologiczne.
+- **Brak cyberpunku.** Bez neonów, augmentacji, cyfrowych interfejsów. Delikatny steampunk jest dopuszczalny.
+- **Bez parodii.** Groteska i czarny humor działają na tle powagi — nie zamieniają historii w komedię.
+- **Brak jaskrawych neonów w palecie.** UI i świat używają brudnych, nasyconych kolorów z kontrastowymi akcentami.
 
 ### Nazewnictwo
-<!-- styl nazw postaci, miejsc, umiejętności, przedmiotów -->
+<!-- Do ustalenia w kolejnej sesji /wizja. -->
 
 ---
 
@@ -48,3 +58,4 @@ Plik *Wdrożony* nie jest edytowany — źródłem prawdy jest specyfikacja.
 | Data | Zmiana | Powód |
 |---|---|---|
 | 2026-10-26 | Rama zasad W1–W5 | Konfiguracja agentów |
+| 2026-11-05 | Uzupełnienie Wytycznych autora: Filary, Ton, Granice (zatwierdzone); Tematy (propozycja) | Pierwsza sesja /wizja |
