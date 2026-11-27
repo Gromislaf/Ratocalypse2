@@ -12,7 +12,11 @@ Izometryczne RPG akcji w stylu Diablo (click-to-move), osadzone w postapokalipty
 
 ## Filary designu
 
-<!-- 3–5 filarów — uzupełniane w pierwszej sesji /wizja (kopia z Vision/Zasady.md, część 2) -->
+1. **Ciężkie tempo akcji.** Hack'n'slash w stylu Diablo — walcz, łup, przeżyj. Każde działanie ma wagę i konsekwencję.
+2. **Asymetryczny świat.** Dwie cywilizacje z własną logiką — żadna nie jest czystym złem. Konflikt wynika z interesów, nie ze złej natury.
+3. **Nauka zamiast magii.** Każdy element świata ma przyczynę: biologię, chemię, historię. Tajemnica jest do odkrycia, nie do zaakceptowania jako magia.
+4. **Powaga z czarnym humorem.** Klimat postapokaliptyczny na serio, groteska jako kontrast — nie parodia.
+5. **Loot opowiada historię.** Przedmioty mają kontekst — elaborowana łuska jest cenniejsza niż złoto, bo wiadomo, skąd pochodzi.
 
 ## Zakres
 
@@ -41,5 +45,5 @@ Izometryczne RPG akcji w stylu Diablo (click-to-move), osadzone w postapokalipty
 
 ## Otwarte pytania projektowe
 
-- Drzewko umiejętności: stary GDD opisywał umiejętności aktywne (Furia, Atak obrotowy…), kod ma pasywne bonusy — które są docelowe? (zadanie 13)
+- Drzewko umiejętności: docelowo zarówno pasywne bonusy, jak i aktywne umiejętności. (rozstrzygnięte 2026-11-05)
 - Dźwięk: zakres i moment wprowadzenia (zadanie 17).

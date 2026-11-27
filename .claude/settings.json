@@ -248,7 +248,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"E:/Ratocalypse2/Ratocalypse 2.5/.claude/hooks/session-start.ps1\""
+            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"Z:/Ratocalypse 2.5/.claude/hooks/session-start.ps1\""
           }
         ]
       }
@@ -258,7 +258,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"E:/Ratocalypse2/Ratocalypse 2.5/.claude/hooks/user-prompt.ps1\""
+            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"Z:/Ratocalypse 2.5/.claude/hooks/user-prompt.ps1\""
           }
         ]
       }
@@ -269,7 +269,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"E:/Ratocalypse2/Ratocalypse 2.5/.claude/hooks/pre-tool.ps1\""
+            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"Z:/Ratocalypse 2.5/.claude/hooks/pre-tool.ps1\""
           }
         ]
       }
@@ -280,12 +280,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"E:/Ratocalypse2/Ratocalypse 2.5/.claude/hooks/post-cs.ps1\"",
+            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"Z:/Ratocalypse 2.5/.claude/hooks/post-cs.ps1\"",
             "timeout": 15
           },
           {
             "type": "command",
-            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"E:/Ratocalypse2/Ratocalypse 2.5/.claude/hooks/post-md.ps1\"",
+            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"Z:/Ratocalypse 2.5/.claude/hooks/post-md.ps1\"",
             "timeout": 15
           }
         ]
@@ -296,7 +296,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"E:/Ratocalypse2/Ratocalypse 2.5/.claude/hooks/koszty.ps1\"",
+            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"Z:/Ratocalypse 2.5/.claude/hooks/koszty.ps1\"",
             "timeout": 20,
             "async": true
           }
@@ -308,7 +308,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"E:/Ratocalypse2/Ratocalypse 2.5/.claude/hooks/koszty.ps1\"",
+            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"Z:/Ratocalypse 2.5/.claude/hooks/koszty.ps1\"",
             "timeout": 20,
             "async": true
           }
@@ -318,6 +318,6 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"E:/Ratocalypse2/Ratocalypse 2.5/.claude/hooks/statusline.ps1\""
+    "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"Z:/Ratocalypse 2.5/.claude/hooks/statusline.ps1\""
   }
 }

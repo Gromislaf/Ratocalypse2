@@ -110,3 +110,11 @@ Documentation/.obsidian/
 .claude/settings.local.json
 .claude/stan/
 _backup_*/
+
+# Referencje cudze lub z paczek — tylko lokalnie (repo publiczne)
+/Vision/_ref/*
+!/Vision/_ref/.gitkeep
+!/Vision/_ref/Szczurzy apokaliptyczny emblemat wojownika.png
+!/Vision/_ref/MainMenu_background.png
+!/Vision/_ref/BackgroundMenu.png
+!/Vision/_ref/Body.png
