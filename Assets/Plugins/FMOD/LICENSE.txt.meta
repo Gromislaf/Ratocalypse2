@@ -1,14 +1,7 @@
 fileFormatVersion: 2
-guid: 7ede9c38a0cb87d43b1bc1fe3fcc2176
+guid: 0edeaa0e4c33f814e88c74b22ba7c5a3
 TextScriptImporter:
   externalObjects: {}
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 161631
-  packageName: FMOD for Unity (2.02)
-  packageVersion: 2.02.34
-  assetPath: Assets/Plugins/FMOD/LICENSE.txt
-  uploadId: 896910

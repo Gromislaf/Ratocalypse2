@@ -9,10 +9,12 @@
 
 | | |
 |---|---|
-| Aktywne zadanie | brak |
-| Gałąź | `feature/27-migracja-plikow` — następne zadanie zaczyna `wydawca` krokiem gałąź |
-| Czeka na | wybór kolejnego zadania (zamknięte: #27) |
+| Aktywne zadanie | **#33** Wymiana FMOD for Unity 2.02.34 → 2.03.15 (Z11/Z12) |
+| Gałąź | `feature/33-fmod-wymiana` |
+| Czeka na | commit → push |
 
+Rozmiar: S. Import OK, 0 błędów kompilacji, Play bez ERR_VERSION. Plan: `.claude/plans/task-33-fmod-wymiana.md`.
+Ryzyko: Unity 6000.4 nie jest na liście oficjalnie testowanych wersji FMOD 2.03 (są 6.0 LTS, 6.3 LTS, 6.5).
 Następne w kolejce: **#26** Assembly Definitions + struktura testów (pełny, Z3) · **#25** Plik akcji Input Systemu (5 plików + mapa `Debug`) (pełny, Z14) · **#32** `InventoryUI.Toggle` odpytuje `Keyboard.current` bezpośrednio — Z14 (refaktor, Z14). Pełna kolejka: `/stan`.
 Strefy czasowe: brak.
 <!-- /CHECKPOINT -->
@@ -23,6 +25,7 @@ Strefy czasowe: brak.
 
 | Data | Etap | Zdarzenie / decyzja |
 |---|---|---|
+| 2026-11-27 | 0→S | Import 2.03.15 OK; 0 błędów kompilacji; Play bez ERR_VERSION; ścieżka S |
 
 ---
 

@@ -1,6 +1,7 @@
 # Audio (FMOD)
 
 **Skrypty:** `Assets/Ratocalypse/Scripts/Core/AudioManager.cs`, `FMODEvents.cs`  
+**FMOD for Unity:** 2.03.15  
 **Status:** ✅ Zaimplementowane
 
 ---
@@ -38,3 +39,11 @@ Całe audio przez FMOD Studio. `AudioSource` ani `AudioClip` nie są używane ni
 | Ambient | Miasto (Akt 1), Kanały (Akt 2), Gniazdo (Akt 3) |
 | Status efekty | Trucizna, ogłuszenie |
 | UI | Klik menu, toggle ekwipunku, level up |
+
+---
+
+## Historia zmian
+
+| Data | Zadanie | Zmiana |
+|---|---|---|
+| 2026-11-27 | #33 | Wymiana FMOD for Unity 2.02.34 → 2.03.15. |
