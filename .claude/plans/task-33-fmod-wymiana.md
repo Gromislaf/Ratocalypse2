@@ -15,8 +15,8 @@ Rozmiar: S | Gałąź: `feature/33-fmod-wymiana` | Zasady: Z11, Z12
 ## FMODStudioSettings.asset — przegląd (krok 2)
 
 - Ścieżki `../Ratocalypse/`: bez zmian ✓
-- MasterBanks wyczyszczone (było „Master") — niezweryfikowane; Play bez ERR_VERSION potwierdza tylko zgodność wersji. Do sprawdzenia przy pierwszym zdarzeniu w zadaniu z udźwiękowieniem (jeśli bank Master się nie ładuje → FMOD → Refresh Banks)
-- HideSetupWizard 0: kosmetyczne, nie blokuje
+- MasterBanks wróciło do „Master" ✓ (zweryfikowane #35, 2026-11-28 — FMODStudioSettings.asset)
+- HideSetupWizard 1 ✓ (zweryfikowane #35, 2026-11-28)
 
 ## Ryzyko
 
@@ -35,3 +35,15 @@ Wyjątki skryptu kontroli (Z12 — zewnętrzna paczka):
 ## Przypadki testowe
 
 Poziom 1 (widać w grze): Play mode → brak ERR_VERSION, brak błędów FMOD ✓ (zweryfikowane przez autora przed commitem)
+
+## Dziennik bramek
+
+| Data | Etap | Zdarzenie / decyzja |
+|---|---|---|
+| 2026-11-27 | 0→S | Import 2.03.15 OK; 0 błędów kompilacji; Play bez ERR_VERSION; ścieżka S |
+| 2026-11-27 | 6+7 | Commit 457c893; merge c14debd (ręczny — Unity blokowało fmodstudioL.dll przy `git switch main`) |
+| 2026-11-27 | 6+7 | Commit 457c893; merge c14debd (ręczny — Unity blokowało fmodstudioL.dll przy switch) |
+
+### Problem procesu — merge przez wydawcę
+
+Zlecenia scalenia zawierały `--ff-only` i `&&` (operator bash) — niezgodne z definicją wydawcy (PowerShell). Wydawca zatrzymał się przed `git switch main`. Poprawka: polecenia bez `--ff-only`, bez `&&`, każde w osobnej linii.
