@@ -86,6 +86,8 @@ InitTestScene*.unity*
 # Addressables default ignores, before user customizations
 /ServerData
 /[Aa]ssets/StreamingAssets/aa*
+/Assets/StreamingAssets/*.bank
+/Assets/StreamingAssets/*.bank.meta
 /[Aa]ssets/AddressableAssetsData/link.xml*
 /[Aa]ssets/Addressables_Temp*
 # By default, Addressables content builds will generate addressables_content_state.bin
@@ -118,3 +120,5 @@ _backup_*/
 !/Vision/_ref/MainMenu_background.png
 !/Vision/_ref/BackgroundMenu.png
 !/Vision/_ref/Body.png
+/ProfileAnalyzer/
+/ProfilerCaptures/
