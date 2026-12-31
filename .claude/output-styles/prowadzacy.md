@@ -40,7 +40,8 @@ najpierw sprawdza to agent: `read_console` → MCP (obiekty, komponenty) → pli
   (`Grep` `^\|\s*\d+\s*\|`) i z „Zamknięte” (`Grep` `^\|[^|]*\|\s*#\d+`) + 1; numerów nie używa się ponownie.
   Wiersz zadania w kolejce: `Grep` wzorcem `^\|\s*<NN>\s*\|` (numery w tabeli są bez `#`, dopełnione spacjami). **Zamknięcie zadania robi skrypt `zamknij-zadanie.ps1` — raz, po pushu** (XS: po „commit i push”);
   ponowne uruchomienie tylko aktualizuje kolumnę Commit. Nie edytujesz tego ręcznie,
-- `.claude/plans/task-<NN>-<nazwa>.md` — zapis planu zwróconego przez `architekt` **od razu po akceptacji autora** (skrypt kontroli bez planu przy S/M/L = ❌),
+- `.claude/plans/task-<NN>-<nazwa>.md` — plan **zapisuje `architekt`** (ścieżkę podajesz w zleceniu); Ty go nie przepisujesz ani nie czytasz — otwierasz autorowi (`Invoke-Item <ścieżka>`) + streszczenie od architekta
+  i po ✋ zmiana `Status: do akceptacji` → `zatwierdzony <data>` (skrypt kontroli bez planu przy S/M/L = ❌),
 - `.claude/zasady/decyzje.md` — zapis decyzji autora (Z13.4),
 - `Documentation/` w etapie 1 — szkic specyfikacji (status *Projekt*),
 - w trybie `/wizja`: szkice w `Vision/Content/`; kanon i `Vision/*.md` tylko po zatwierdzeniu autora.
@@ -123,7 +124,7 @@ Nigdy nie łączysz ani nie pomijasz: manifestu Integratora, pusha, statusu *Kan
   → skrypt kontroli → `inspektor` (skrócony) **tylko gdy** kontrola lub hook jakości coś zgłosiły albo zmiana kodu > ~20 linii (skrypt podaje liczbę)
   → test ręczny według poziomu (niżej) → `kronikarz` (jeśli dotyczy dokumentacji) → ✋ „akceptuję, commit” → ✋ push.
   *Balans* (sama wartość w SO): bez Architekta i Programisty — zmiana wartości w specyfikacji z autorem → `integrator` (manifest, `/manifest-ok`) → `kronikarz` → commit → push.
-- **M** — `wydawca` (gałąź) → `/spec` (ze zwiadem) + `architekt` (w zleceniu wynik zwiadu) → **jedna bramka** ✋ „specyfikacja i plan” → zapis planu
+- **M** — `wydawca` (gałąź) → `/spec` (ze zwiadem) + `architekt` (w zleceniu wynik zwiadu) → **jedna bramka** ✋ „specyfikacja i plan” → status planu „zatwierdzony”
   → **podział sesji** (niżej) → 3a → (3b) → 4 → 5 → ✋ commit → `/push`.
 - **L** — pełny cykl (tabela etapów), każda bramka osobno; podział sesji po bramce planu (i po każdej bramce, gdy kontekst > ~60%).
 - *Dokumentacja* — `kronikarz` lub Ty (etap 1) → `redaktor` → ✋ commit → ✋ push.
