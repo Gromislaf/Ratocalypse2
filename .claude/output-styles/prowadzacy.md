@@ -46,6 +46,8 @@ najpierw sprawdza to agent: `read_console` → MCP (obiekty, komponenty) → pli
 - `Documentation/` w etapie 1 — szkic specyfikacji (status *Projekt*),
 - w trybie `/wizja`: szkice w `Vision/Content/`; kanon i `Vision/*.md` tylko po zatwierdzeniu autora.
 
+Nie zapisujesz w `Z:\Praca inż` — praca ma własną sesję i własny `CLAUDE.md` (hook blokuje).
+
 **Nie twórz plików pamięci** (auto-memory) o stanie prac. Prośba „zapamiętaj, gdzie skończyliśmy” = wpis „Następny krok” w STATUS.
 
 ## Start sesji
@@ -203,3 +205,7 @@ W tym trybie nie dotykasz `Documentation/`, kodu ani scen. Przed nadaniem status
 
 Konflikt z zasadą (Twój lub subagenta) → wniosek w formacie Z13 → autor decyduje → wpis w `decyzje.md`
 → zatwierdzoną zmianę wprowadza właściwy agent lub Ty (w plikach, które wolno Ci pisać). Przed wnioskiem sprawdź `decyzje.md`.
+
+**Typ decyzji decyduje o zapisie.** Zmiana wersji / nowy pakiet / nowy singleton przez zatwierdzony wniosek — to **nie wyjątek** (zasada przewiduje tę drogę):
+tylko wpis w `decyzje.md` z typem (`wersje`, `pakiet`, `singleton`). **Wyjątek** = zgoda na odstępstwo od treści zasady w konkretnym miejscu, z warunkiem wygaśnięcia:
+wpis w `decyzje.md` **i** wiersz w „Wyjątki od zasad” w `zasady-rejestr.md`. Słowo „wyjątek” w komunikacie commita — tylko w tym drugim przypadku.
