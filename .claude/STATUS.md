@@ -9,13 +9,11 @@
 
 | | |
 |---|---|
-| Aktywne zadanie | **#35** Z11 — pakiety profilowania (XS) |
-| Gałąź | `feature/35-z11-profiling-packages` |
-| Etap | 6+7 — skrypt kontroli; kompilacja OK; czeka na ✋ commit |
+| Aktywne zadanie | brak |
+| Gałąź | `main` |
+| Czeka na | wybór kolejnego zadania (zamknięte: #35) |
 
-Zainstalowano: `profile-analyzer` 1.3.4, `memoryprofiler` 1.1.12 (stabilne). Do commita: `.gitignore`, `decyzje.md`, `Assets/StreamingAssets.meta`, `Assets/Plugins/FMOD/Resources/FMODStudioSettings.asset`, `.claude/plans/task-33-fmod-wymiana.md`, `.claude/STATUS.md`, `Packages/manifest.json`, `Packages/packages-lock.json`.
-
-Następne w kolejce: **#26** Assembly Definitions + struktura testów (Z3) · **#25** Plik akcji Input Systemu (Z14) · **#32** `InventoryUI.Toggle` Z14. Pełna kolejka: `/stan`.
+Następne w kolejce: **#26** Assembly Definitions + struktura testów (pełny, Z3) · **#25** Plik akcji Input Systemu (5 plików + mapa `Debug`) (pełny, Z14) · **#32** `InventoryUI.Toggle` odpytuje `Keyboard.current` bezpośrednio — Z14 (refaktor, Z14). Pełna kolejka: `/stan`.
 Strefy czasowe: brak.
 <!-- /CHECKPOINT -->
 
@@ -25,7 +23,6 @@ Strefy czasowe: brak.
 
 | Data | Etap | Zdarzenie / decyzja |
 |---|---|---|
-| 2026-11-28 | 0→XS | Gałąź `feature/35-z11-profiling-packages`; wyjątek Z11: `profile-analyzer` + `memoryprofiler` |
 
 ---
 
@@ -40,7 +37,7 @@ Kolejność = priorytet. Numery z przeglądu zasad (2026-10-25/26). Faza A roadm
 | 32  | `InventoryUI.Toggle` odpytuje `Keyboard.current` bezpośrednio — Z14                                                                                                                                            | refaktor                  | Z14          | znalezione przy #10                                                        |
 | 18  | Źródło losowości z seedem i strumieniami                                                                                                                                                                       | pełny                     | Z10.1        | **przed serią pomiarów**; po nim włączyć kontrolę `Random` w `post-cs.ps1` |
 | 19  | Metryki obciążenia w CSV + tolerancja                                                                                                                                                                          | pełny                     | Z10.2        | w ramach `GDD-OPT-001`                                                     |
-| 20  | Overlay i alokacje `PerformanceMonitor` podczas pomiaru                                                                                                                                                        | bugfix                    | Z10.3        |                                                                            |
+| 20  | Overlay i alokacje `PerformanceMonitor` podczas pomiaru                                                                                                                                                        | bugfix                    | Z10.3        | realizować razem z #36                                                     |
 | 21  | Metodologia `GDD-OPT-001` (czas klatki, percentyle)                                                                                                                                                            | dokumentacja              | Z10          |                                                                            |
 | 24  | Przeniesienie `PlayerAnimator.controller`                                                                                                                                                                      | integracja                | Z12          |                                                                            |
 | 16  | Enumy z `GameEvents.cs` do osobnych plików                                                                                                                                                                     | refaktor                  | konwencje §1 |                                                                            |
@@ -54,6 +51,7 @@ Kolejność = priorytet. Numery z przeglądu zasad (2026-10-25/26). Faza A roadm
 | 23  | Git LFS dla scen                                                                                                                                                                                               | decyzja                   | —            |                                                                            |
 | 29  | Kontrole automatyczne — reszta: struktura plików (folder vs `struktura-projektu.md`)                                                                                                                           | konfiguracja              | Z11.6        | jakość kodu i UnityEditor — w poprawce 3.1                                 |
 | 34  | Brakujące skrypty: `Player Variant.prefab` (po usunięciu `test_HP.cs`, commit 16da113) i `Female B (1)` w scenie (skrypt z paczki Cartoon Heroes) — usuń wyłączone komponenty z prefabu/sceny, nie z paczki  | bugfix                    | Z12          | ostrzeżenie przy każdym Play; niekrytyczne. Odtworzenie: Play mode → konsola |
+| 36  | `PerformanceMonitor` pokazuje DrawCalls/Batches = −1 w buildzie Development — prawdopodobnie API profilowania niedostępne poza Edytorem. Odtworzenie: build Development → laboratorium VFX 2026-11-14; czy edytor też pokazuje −1 — do sprawdzenia | bugfix | Z10.2/GDD-OPT | stary błąd; niekrytyczne do czasu serii pomiarów |
 
 ---
 
@@ -74,6 +72,7 @@ Kolejność = priorytet. Numery z przeglądu zasad (2026-10-25/26). Faza A roadm
 
 | Data | Zadanie | Commit |
 |---|---|---|
+| 2026-11-28 | #35 Wniosek Z11 — profile-analyzer 1.3.4, memoryprofiler 1.1.12 | e7addd2 → merge 269e027 → push |
 | 2026-11-27 | #33 Wymiana FMOD for Unity 2.02.34 → 2.03.15 (dziennik: `.claude/plans/task-33-fmod-wymiana.md`) | 457c893 → merge c14debd → push |
 | 2026-11-03 | #27 Migracja starych plików: opisy z `.claude/_archiwum/architecture.md` → `Documentation/` (EventBus → `Architecture/`); assety ze `Scenes/` → `Data/`; folder `Data/Quests/`; pliki HTML/PDF z katalogu głównego (dziennik: `.claude/plans/task-27-migracja-plikow.md`) | 6ea4c31 → merge cffff83 → push |
 | 2026-11-03 | #10 Reguła typ → slot z `InventoryUI` do `InventorySystem` (dziennik: `.claude/plans/task-10-typ-slot-rule.md`) | ac0796d → merge d006fd9 → push |
@@ -83,4 +82,3 @@ Kolejność = priorytet. Numery z przeglądu zasad (2026-10-25/26). Faza A roadm
 | 2026-11-01 | #4 itemId w ItemData; zapis i odtwarzanie ekwipunku po ID (GDD-ITM-001, Z2.2-3) (dziennik: `.claude/plans/task-04-itemid.md`) | `3741ef4` → merge |
 | 2026-11-01 | #3 naprawa przepływu OnCheckpointReached/OnGameSaved w SavePoint (Z1) (dziennik: `.claude/plans/task-03-zdarzenia-zapisu.md`) | `c74957a` → merge `496902a` → push |
 | 2026-11-01 | #2 limit pancerza TotalArmor ≤ 0,75 (dziennik: `.claude/plans/02-limit-pancerza.md`) | `c4dd82e` → merge `f3b8463` → push |
-| 2026-11-01 | #9 null-check GameManager.Instance w PlayerCombat (Z5.5) | `6ac4b3e` → merge `1715bc2` → push |
