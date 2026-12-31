@@ -48,9 +48,11 @@ foreach ($p in $zmiany.Keys) {
 }
 
 # --- 4. Pary .meta (Assets/) ---
+# Wnętrze folderu-zasobu (.bundle, .framework…) i foldery/pliki ignorowane przez Unity (`nazwa~`, `.nazwa`) nie mają własnych .meta.
+$wnetrzeZasobu = '\.(bundle|framework|xcframework|plugin|androidlib)/|~/|/\.'
 foreach ($p in $zmiany.Keys) {
     $st = $zmiany[$p]
-    if ($p -notmatch '^Assets/') { continue }
+    if ($p -notmatch '^Assets/' -or $p -match $wnetrzeZasobu) { continue }
     if ($st -in @('A', '??')) {
         if ($p -match '\.meta$') {
             $cel = $p -replace '\.meta$', ''
@@ -94,10 +96,11 @@ if (-not $Plan -and $galaz -match '^feature/(?:task-)?0*(\d+)') {
 $tekstPlanu = if ($Plan -and (Test-Path $Plan)) { Get-Content $Plan -Raw } else { '' }
 
 # --- 5b. Zmiana nazwy pola serializowanego bez [FormerlySerializedAs] (referencje w scenach/assetach przepadają) ---
+# Tylko własny kod (Assets/Ratocalypse/); paczek zewnętrznych nie modyfikujemy (Z12), ich wymiana to zmiana dostawcy.
 $wzorPola = '(?m)^\s*(?:\[[^\]]*\]\s*)*(?:public|\[[^\]]*\bSerializeField\b[^\]]*\][^;=\n]*?)\s+(?:readonly\s+)?[\w<>\[\],\.]+\s+(\w+)\s*(?:=[^;]*)?;'
 $odniesienie = if ($baza -and $galaz -notin @('main', 'master')) { $baza } else { 'HEAD' }
 foreach ($p in $zmiany.Keys) {
-    if ($zmiany[$p] -notin @('M', 'MM', 'AM') -or $p -notmatch '^Assets/.*\.cs$' -or -not (Test-Path $p -PathType Leaf)) { continue }
+    if ($zmiany[$p] -notin @('M', 'MM', 'AM') -or $p -notmatch '^Assets/Ratocalypse/.*\.cs$' -or -not (Test-Path $p -PathType Leaf)) { continue }
     $stary = (git show "${odniesienie}:$p" 2>$null) -join "`n"
     if (-not $stary) { continue }
     $nowy = [System.IO.File]::ReadAllText((Resolve-Path $p))
