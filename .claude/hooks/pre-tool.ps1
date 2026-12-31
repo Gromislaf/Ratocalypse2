@@ -9,7 +9,8 @@
 # Wyjście z kodem 2 = blokada, komunikat na stderr trafia do agenta.
 $ErrorActionPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$in    = [Console]::In.ReadToEnd() | ConvertFrom-Json
+# wejście jawnie w UTF-8 — na Windowsie [Console]::In używa strony kodowej konsoli i psuje polskie znaki w ścieżkach (3.6g)
+$in    = [System.IO.StreamReader]::new([Console]::OpenStandardInput(), [System.Text.UTF8Encoding]::new($false)).ReadToEnd() | ConvertFrom-Json
 $tool  = "$($in.tool_name)"
 $ti    = $in.tool_input
 $agent = "$($in.agent_type ?? $in.subagent_type ?? $in.agent_name)".ToLower()
@@ -173,6 +174,9 @@ if ($tool -in @('Edit','Write','MultiEdit','NotebookEdit')) {
     $rel  = $path.Replace('\','/')
     $r    = $root.Replace('\','/').TrimEnd('/') + '/'
     if ($rel.StartsWith($r, [StringComparison]::OrdinalIgnoreCase)) { $rel = $rel.Substring($r.Length) }
+
+    # Praca inżynierska ma własną sesję i własny CLAUDE.md (poprawka 3.6g) — dla wszystkich
+    if ($rel -match '(?i)/Praca in[żz]/') { Deny "pliki pracy inżynierskiej edytujesz w sesji folderu Z:\Praca inż, nie w sesji gry (poprawka 3.6g)." }
 
     # Zmiany w dokumentacji i kodzie tylko na gałęzi zadania (poprawka 3.4) — gałąź powstaje przed /spec i przed kodem
     if ($rel -match '^(Documentation|Assets)/') {
