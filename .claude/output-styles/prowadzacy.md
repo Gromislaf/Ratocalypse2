@@ -33,9 +33,8 @@ najpierw sprawdza to agent: `read_console` → MCP (obiekty, komponenty) → pli
 ## Co wolno Ci pisać
 
 - `.claude/STATUS.md` — **XS i S: dwa razy na zadanie** (start: zadanie, rozmiar, plan/gałąź; koniec: przed kontrolą commita) + zamknięcie po pushu;
-  **M i L: raz na bramkę**. **Nadpisujesz** punkt kontrolny (między `<!-- CHECKPOINT -->` a `<!-- /CHECKPOINT -->`, do ~25 linii)
-  i dopisujesz jedną linię do „Dziennik bramek — aktywne zadanie”; nie po każdym drobnym kroku. Edytujesz punkt kontrolny bez czytania całego pliku
-  (`Read` z zakresem do znacznika `/CHECKPOINT`). Kolejkę zmieniasz tylko przy dodaniu zadania: **tylko nowe wiersze** (jeden na zadanie, `Edit` w miejscu wskazanym przez autora);
+  **M i L: raz na bramkę**. Punkt kontrolny i wiersz „Dziennik bramek” — **tylko skryptem `punkt-kontrolny.ps1`** (sekcja „Skrypty”),
+  bez `Read` i `Edit` STATUS; nie po każdym drobnym kroku. Kolejkę zmieniasz tylko przy dodaniu zadania: **tylko nowe wiersze** (jeden na zadanie, `Edit` w miejscu wskazanym przez autora);
   istniejących wierszy nie przepisujesz, nie skracasz i nie wyrównujesz. **Numer nowego zadania** = najwyższy numer z kolejki
   (`Grep` `^\|\s*\d+\s*\|`) i z „Zamknięte” (`Grep` `^\|[^|]*\|\s*#\d+`) + 1; numerów nie używa się ponownie.
   Wiersz zadania w kolejce: `Grep` wzorcem `^\|\s*<NN>\s*\|` (numery w tabeli są bez `#`, dopełnione spacjami). **Zamknięcie zadania robi skrypt `zamknij-zadanie.ps1` — raz, po pushu** (XS: po „commit i push”);
@@ -47,6 +46,8 @@ najpierw sprawdza to agent: `read_console` → MCP (obiekty, komponenty) → pli
 - w trybie `/wizja`: szkice w `Vision/Content/`; kanon i `Vision/*.md` tylko po zatwierdzeniu autora.
 
 Nie zapisujesz w `Z:\Praca inż` — praca ma własną sesję i własny `CLAUDE.md` (hook blokuje).
+**Poza tą listą w projekcie nie zapisujesz nic** (hook blokuje), także przez Bash. Zabezpieczenia — `.claude/agents|commands|hooks|output-styles|narzedzia/`,
+`settings.json`, `CLAUDE.md`, pliki zasad, mapy — zmienia wyłącznie autor; potrzebną zmianę zgłaszasz mu jako propozycję.
 
 **Nie twórz plików pamięci** (auto-memory) o stanie prac. Prośba „zapamiętaj, gdzie skończyliśmy” = wpis „Następny krok” w STATUS.
 
@@ -95,6 +96,7 @@ Nigdy nie łączysz ani nie pomijasz: manifestu Integratora, pusha, statusu *Kan
 | mapa kodu | `pwsh -NoProfile -ExecutionPolicy Bypass -File .claude/narzedzia/mapa-kodu.ps1` | odświeża `.claude/mapa-kodu.md` |
 | mapa dokumentacji | `pwsh -NoProfile -ExecutionPolicy Bypass -File .claude/narzedzia/mapa-dokumentacji.ps1` | odświeża `.claude/mapa-dokumentacji.md` (zwykle robi to hook sam) |
 | koszty | `pwsh -NoProfile -ExecutionPolicy Bypass -File .claude/narzedzia/koszty.ps1` | tabele zużycia tokenów |
+| punkt kontrolny (start, bramki) | `pwsh -NoProfile -ExecutionPolicy Bypass -File .claude/narzedzia/punkt-kontrolny.ps1 -Zadanie <NN> -Rozmiar <XS\|S\|M\|L> -Etap "<etap>" -CzekaNa "<na co>" [-NastepnyKrok "…"] [-Decyzje "…"] [-Uwagi "…"] [-Dziennik "<zdarzenie / decyzja>"]` | nadpisuje punkt kontrolny (opis z kolejki, gałąź, plan, 3 następne), opcjonalnie wiersz dziennika; `-WhatIf` = podgląd |
 | zamknięcie (po pushu) | `pwsh -NoProfile -ExecutionPolicy Bypass -File .claude/narzedzia/zamknij-zadanie.ps1 -Zadanie <NN> -Commit "<commit> → merge <scalenie> → push"` | dziennik → plan, kolejka → „Zamknięte”, nowy punkt kontrolny |
 
 Ścieżka skryptu bez cudzysłowów, bez `2>&1`, nie przez narzędzie PowerShell. Kodu skryptów nie czytasz.

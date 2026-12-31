@@ -56,6 +56,20 @@ if ($tool -in @('Agent','Task')) {
 # --- G. Git: commit / merge / push tylko przez wydawcę -------------------------
 if ($tool -in @('Bash','PowerShell')) {
     $cmd = "$($ti.command)"
+    $bezCud = ($cmd -replace '"[^"]*"', '""') -replace "'[^']*'", "''"
+    # Podagenci (poza wydawcą): Bash tylko do odczytu gita — jak w ich definicjach (poprawka 3.6h)
+    if ($agent -and $agent -ne 'wydawca') {
+        if ($cmd -notmatch '^\s*git\s+(diff|log|status|show|ls-files)\b' -or $bezCud -match '[;&|<>`]|\$\(') {
+            Deny "agent '$agent': Bash tylko do odczytu gita — jedno polecenie git diff|log|status|show|ls-files (definicja agenta, poprawka 3.6h)."
+        }
+    }
+    # Prowadzący: bez zapisu plików przez Bash — pliki zmienia Write/Edit w swoich strefach albo skrypt z .claude/narzedzia (poprawka 3.6h)
+    if (-not $agent) {
+        $zapisBash = '(?i)\b(Set-Content|Add-Content|Out-File|New-Item|Remove-Item|Move-Item|Copy-Item|Rename-Item|Clear-Content|Tee-Object)\b|(^|[\s;&|(])(rm|mv|cp|del|erase|ren|rmdir|mkdir|touch|tee)(\s|$)|\bsed\s+-i|(?<![\d&>])>{1,2}(?!\s*(\$null|&1|&2|NUL)\b)'
+        if ($bezCud -match $zapisBash) {
+            Deny "Prowadzący nie zapisuje plików przez Bash/PowerShell — Write/Edit w swoich strefach (STATUS, plany, decyzje.md, zasady-rejestr.md, .gitignore, .gitattributes, Documentation/, Vision/) albo skrypt z .claude/narzedzia/ (punkt kontrolny: punkt-kontrolny.ps1)."
+        }
+    }
     if (-not $agent) {
         $szukanie = '(^|[;&|(]\s*)(grep|rg|find|ls|dir|cat|head|tail|type|less|more|tree|Get-ChildItem|gci|Get-Content|gc|Select-String|sls)(\s|$)|Select-String|Get-Content|Get-ChildItem|\bgit\s+(show|grep|ls-files|ls-tree|cat-file|blame)\b'
         $tylkoGit = $cmd -match '^\s*git\s+(status|diff|log|branch|rev-parse)\b' -and $cmd -notmatch '\bgit\s+(show|grep|ls-files|ls-tree|cat-file|blame)\b' -and $cmd -notmatch '[;&]'
@@ -238,6 +252,13 @@ if ($tool -in @('Edit','Write','MultiEdit','NotebookEdit')) {
     # Główna sesja nie edytuje kodu gry — robi to programista
     if (-not $agent -and $rel -match '^Assets/Ratocalypse/(Scripts|Editor)/.*\.cs$') {
         Deny "Prowadzący nie edytuje kodu — zleć to programiście."
+    }
+    # Główna sesja: zapis w projekcie tylko w swoich plikach; zabezpieczenia zmienia wyłącznie autor (poprawka 3.6h)
+    if (-not $agent -and -not [System.IO.Path]::IsPathRooted($rel)) {
+        $wolnoProwadzacemu = '^(\.claude/STATUS\.md$|\.claude/plans/|\.claude/zasady/(decyzje|zasady-rejestr)\.md$|\.gitignore$|\.gitattributes$|Documentation/|Vision/)'
+        if ($rel -notmatch $wolnoProwadzacemu) {
+            Deny "Prowadzący nie zapisuje '$rel'. Twoje pliki: STATUS, .claude/plans/, decyzje.md, zasady-rejestr.md, .gitignore, .gitattributes, Documentation/ (etap 1), Vision/. Zabezpieczenia (.claude/agents|commands|hooks|output-styles|narzedzia, settings.json, CLAUDE.md, pliki zasad, mapy) zmienia tylko autor."
+        }
     }
 
     if ($agent) {
