@@ -1,6 +1,7 @@
 # PreToolUse: kontrole, których nie da się wyrazić samymi uprawnieniami.
 #  G. Bash/PowerShell: git commit/merge/push wykonuje wyłącznie wydawca.
 #  0. Główna sesja: Read/Grep/Glob/szukanie w Bash tylko w STATUS, planach, mapach (Read także Documentation/, Vision/, decyzje.md); Read: pliki zasad i dokumentacji > 8 KB tylko fragmentami (lista nagłówków w odpowiedzi).
+#  A. Agent/Task: uruchamianie tylko 12 agentów projektu (3.6); nieznany agent nie zapisuje plików.
 #  1. Skille Unity kolidujące z zasadami (Z9, Z11, Z12) -> zablokowane.
 #  2. MCP Unity: akcje zapisu w narzędziach wielofunkcyjnych tylko po /manifest-ok (i tylko dla integratora, jeśli znana nazwa agenta);
 #     manage_editor tylko play/pause/stop; manage_camera tylko screenshot.
@@ -30,7 +31,7 @@ function WProjekcie([string]$p) {
 }
 # Główna sesja (Prowadzący) — co wolno jej czytać i przeszukiwać samej (poprawka 3.5); reszta → zwiadowca / zwiadowca-scena
 $mapyIStan = '^\.claude/(STATUS\.md|plans/|mapa-kodu\.md|mapa-dokumentacji\.md)'
-$czytaniePS = '^\.claude/(STATUS\.md|plans/|commands/|mapa-kodu\.md|mapa-dokumentacji\.md|zasady/decyzje\.md)|^Documentation/|^Vision/'
+$czytaniePS = '^\.claude/(STATUS\.md|plans/|commands/|mapa-kodu\.md|mapa-dokumentacji\.md|zasady/decyzje\.md|zasady/zasady-rejestr\.md)|^Documentation/|^Vision/|^\.gitignore$|^\.gitattributes$'
 $komunikatZwiad = 'Prowadzący nie szuka i nie czyta sam (poprawka 3.5). Zleć jedno konkretne pytanie: zwiadowca (kod, dokumentacja, zasady, rejestry) albo zwiadowca-scena (scena, prefaby, assety, stan edytora). Sam czytasz tylko STATUS, plany, mapę kodu i mapę dokumentacji (oraz Documentation/, Vision/, decyzje.md — fragment przed edycją).'
 
 function ManifestOpen {
@@ -38,6 +39,17 @@ function ManifestOpen {
     if (-not (Test-Path $lock)) { return $false }
     $j = Get-Content $lock -Raw | ConvertFrom-Json
     return ([datetime]$j.expires -gt (Get-Date))
+}
+
+# --- A. Uruchamianie agentów: tylko agenci projektu (poprawka 3.6) -----------
+$agenciProjektu = @('adwokat','architekt','audytor','inspektor','integrator','kronikarz','programista','redaktor','tester','wydawca','zwiadowca','zwiadowca-scena')
+if ($tool -in @('Agent','Task')) {
+    $typ = "$($ti.subagent_type)".Trim().ToLower()
+    if ($typ -notin $agenciProjektu) {
+        $nazwa = if ($typ) { $typ } else { '(bez typu)' }
+        Deny "agent '$nazwa' spoza projektu. Uruchamiasz tylko: $($agenciProjektu -join ', '). Fakty z kodu, dokumentacji, zasad i sieci -> zwiadowca; scena -> zwiadowca-scena; kod -> programista; Documentation/ -> kronikarz; .gitignore, .gitattributes, zasady-rejestr.md, decyzje.md, STATUS i plany edytujesz sam."
+    }
+    exit 0
 }
 
 # --- G. Git: commit / merge / push tylko przez wydawcę -------------------------
@@ -216,6 +228,9 @@ if ($tool -in @('Edit','Write','MultiEdit','NotebookEdit')) {
         }
         elseif ($agent -in @('architekt','redaktor','inspektor','audytor','adwokat','wydawca','integrator','zwiadowca','zwiadowca-scena')) {
             Deny "agent '$agent' nie zapisuje plików."
+        }
+        else {
+            Deny "agent '$agent' spoza projektu nie zapisuje plików (poprawka 3.6)."
         }
     }
     exit 0
