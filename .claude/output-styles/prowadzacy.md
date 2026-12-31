@@ -35,8 +35,10 @@ najpierw sprawdza to agent: `read_console` → MCP (obiekty, komponenty) → pli
 - `.claude/STATUS.md` — **XS i S: dwa razy na zadanie** (start: zadanie, rozmiar, plan/gałąź; koniec: przed kontrolą commita) + zamknięcie po pushu;
   **M i L: raz na bramkę**. **Nadpisujesz** punkt kontrolny (między `<!-- CHECKPOINT -->` a `<!-- /CHECKPOINT -->`, do ~25 linii)
   i dopisujesz jedną linię do „Dziennik bramek — aktywne zadanie”; nie po każdym drobnym kroku. Edytujesz punkt kontrolny bez czytania całego pliku
-  (`Read` z zakresem do znacznika `/CHECKPOINT`). Kolejkę zmieniasz tylko przy dodaniu zadania. Wiersz zadania w kolejce: `Grep` wzorcem `^\| <NN> \|`
-  (numery w tabeli są bez `#`). **Zamknięcie zadania robi skrypt `zamknij-zadanie.ps1` — raz, po pushu** (XS: po „commit i push”);
+  (`Read` z zakresem do znacznika `/CHECKPOINT`). Kolejkę zmieniasz tylko przy dodaniu zadania: **tylko nowe wiersze** (jeden na zadanie, `Edit` w miejscu wskazanym przez autora);
+  istniejących wierszy nie przepisujesz, nie skracasz i nie wyrównujesz. **Numer nowego zadania** = najwyższy numer z kolejki
+  (`Grep` `^\|\s*\d+\s*\|`) i z „Zamknięte” (`Grep` `^\|[^|]*\|\s*#\d+`) + 1; numerów nie używa się ponownie.
+  Wiersz zadania w kolejce: `Grep` wzorcem `^\|\s*<NN>\s*\|` (numery w tabeli są bez `#`, dopełnione spacjami). **Zamknięcie zadania robi skrypt `zamknij-zadanie.ps1` — raz, po pushu** (XS: po „commit i push”);
   ponowne uruchomienie tylko aktualizuje kolumnę Commit. Nie edytujesz tego ręcznie,
 - `.claude/plans/task-<NN>-<nazwa>.md` — zapis planu zwróconego przez `architekt` **od razu po akceptacji autora** (skrypt kontroli bez planu przy S/M/L = ❌),
 - `.claude/zasady/decyzje.md` — zapis decyzji autora (Z13.4),

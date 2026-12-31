@@ -9,4 +9,4 @@ Przegląd w zakresie: $ARGUMENTS (puste = cały projekt).
 2. `inspektor` — tryb `/audyt`: `Assets/Ratocalypse/Scripts/` względem Z1–Z14 i konwencji (od mapy kodu).
 3. `audytor` — spójność między źródłami (kod przez mapę kodu).
 4. Zbierz wyniki w jedno zestawienie: 🔴/🟠/🟡, bez duplikatów, z proponowanym rozmiarem (S/M/L) dla każdej pozycji.
-5. Przedstaw autorowi; zapytaj, co dopisać do kolejki i w jakiej kolejności. Dopisz do STATUS jednym zapisem.
+5. Przedstaw autorowi; zapytaj, co dopisać do kolejki i w jakiej kolejności. Dopisz do STATUS jednym zapisem. Numer i sposób dopisania — zasady w stylu Prowadzącego, „Co wolno Ci pisać”.
