@@ -239,6 +239,7 @@ if ($tool -in @('Edit','Write','MultiEdit','NotebookEdit')) {
     if ($agent) {
         $allowed = @{
             'programista' = @('Assets/Ratocalypse/Scripts/','Assets/Ratocalypse/Editor/')
+            'architekt'   = @('.claude/plans/task-')   # poprawka 3.6f — sam zapisuje plan
             'tester'      = @()   # do #26 bez zapisu; potem: 'Assets/Ratocalypse/Tests/'
             'kronikarz'   = @('Documentation/','Vision/GDD.md','.claude/zasady/dokumentacja-rejestr.md')
         }
@@ -247,7 +248,7 @@ if ($tool -in @('Edit','Write','MultiEdit','NotebookEdit')) {
             foreach ($pre in $allowed[$agent]) { if ($rel.StartsWith($pre, [StringComparison]::OrdinalIgnoreCase)) { $ok = $true } }
             if (-not $ok) { Deny "agent '$agent' nie może zapisywać w '$rel'." }
         }
-        elseif ($agent -in @('architekt','redaktor','inspektor','audytor','adwokat','wydawca','integrator','zwiadowca','zwiadowca-scena')) {
+        elseif ($agent -in @('redaktor','inspektor','audytor','adwokat','wydawca','integrator','zwiadowca','zwiadowca-scena')) {
             Deny "agent '$agent' nie zapisuje plików."
         }
         else {
