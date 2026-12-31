@@ -1,5 +1,5 @@
 # PreToolUse: kontrole, których nie da się wyrazić samymi uprawnieniami.
-#  G. Bash/PowerShell: git commit/merge/push wykonuje wyłącznie wydawca.
+#  G. Bash/PowerShell: git commit/merge/push wykonuje wyłącznie wydawca; git pojedynczo (bez &&, ;, |, cd, -C), merge tylko --no-ff, lista „Nigdy” zablokowana (3.6b).
 #  0. Główna sesja: Read/Grep/Glob/szukanie w Bash tylko w STATUS, planach, mapach (Read także Documentation/, Vision/, decyzje.md); Read: pliki zasad i dokumentacji > 8 KB tylko fragmentami (lista nagłówków w odpowiedzi).
 #  A. Agent/Task: uruchamianie tylko 12 agentów projektu (3.6); nieznany agent nie zapisuje plików.
 #  1. Skille Unity kolidujące z zasadami (Z9, Z11, Z12) -> zablokowane.
@@ -61,6 +61,27 @@ if ($tool -in @('Bash','PowerShell')) {
         if ($cmd -match $szukanie -and -not $tylkoGit) { Deny $komunikatZwiad }
     }
     if ($cmd -notmatch '\bgit\b') { exit 0 }
+    # Reguły poleceń git (poprawka 3.6b) — dla wszystkich; treść w cudzysłowach (np. komunikat commita) nie jest sprawdzana
+    $bez = ($cmd -replace '"[^"]*"', '""') -replace "'[^']*'", "''"
+    if ($bez -match '&&|\|\||;|\|' -or $bez -match '(^|\s)cd\s' -or $bez -cmatch '\bgit\s+-C\b' -or $bez -match '\d?>') {
+        Deny "polecenia git wykonujesz pojedynczo — bez &&, ||, ;, |, przekierowań, cd i git -C (jesteś w folderze projektu). Jedno polecenie na jedno wywołanie."
+    }
+    if ($bez -match '\bgit\s+merge\b' -and $bez -notmatch '--abort') {
+        if ($bez -match '--ff-only' -or $bez -notmatch '--no-ff') { Deny "scalanie tylko jako git merge --no-ff <gałąź> -m ""…"" (zawsze commit scalający; nigdy --ff-only ani bez flagi)." }
+    }
+    $zakazane = @(
+        @('\bgit\s+push\b.*(\s-f\b|--force)', 'git push --force'),
+        @('\bgit\s+reset\b.*--hard', 'git reset --hard'),
+        @('\bgit\s+clean\b', 'git clean'),
+        @('\bgit\s+stash\b', 'git stash'),
+        @('\bgit\s+rebase\b', 'git rebase'),
+        @('\bgit\s+commit\b.*--amend', 'git commit --amend'),
+        @('\bgit\s+add\b.*(--all|\s\.(\s|$))', 'git add --all / git add .'),
+        @('\bgit\s+restore\b.*\s\.(\s|$)', 'git restore .')
+    )
+    foreach ($z in $zakazane) { if ($bez -match $z[0]) { Deny "$($z[1]) jest zakazane (wydawca.md, „Nigdy”)." } }
+    if ($bez -cmatch '\bgit\s+add\b.*\s-A\b')    { Deny "git add -A jest zakazane — dodajesz pliki z listy: git add -- <pliki>." }
+    if ($bez -cmatch '\bgit\s+branch\b.*\s-D\b') { Deny "git branch -D jest zakazane — tylko git branch -d (gałąź scalona lub pusta)." }
     if ($cmd -match '\bgit\b[^|;&\n]*?\s(commit|merge|push|rebase)(\s|$)') {
         $op = $Matches[1]
         if ($agent -ne 'wydawca') {
