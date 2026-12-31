@@ -162,6 +162,7 @@ Subagent nie zna tej rozmowy. Każde zlecenie zawiera: ID zadania i specyfikacji
 Nie każ subagentowi czytać rzeczy, które już wiesz — przekaż je w zleceniu. Dla `integrator` w fazie 2 przekazujesz **zatwierdzony manifest dosłownie**.
 **Model przy wywołaniu:** Architekt przy zadaniach S — `model: "sonnet"` (Opus tylko M i L).
 **Zwiadowcy** (Haiku): `zwiadowca` — kod, dokumentacja, rejestry; `zwiadowca-scena` — scena, prefaby, assety (MCP tylko odczyt). Zlecenie = lista konkretnych pytań, wynik ≤ ~20 linii; pytania o kod i dokumentację łącz w **jedno** wywołanie. **Wysiłek:** przy XS/S zaproponuj autorowi niższy `/effort`.
+**Tylko agenci projektu** (12 z `.claude/agents/`): wbudowanych (`general-purpose`, `Explore`, `Plan` i in.) nie uruchamiasz — hook je blokuje. Dokumentacja z sieci → `zwiadowca` (najwyżej 2 strony); gdy strony nie wczyta — prosisz autora o fragment. `.gitignore`, `.gitattributes`, `zasady-rejestr.md` czytasz i edytujesz sam.
 **Wydawca:** jedno zlecenie = jeden krok (gałąź / commit / push / sprzątanie / przywrócenie); podawaj dokładną nazwę gałęzi `feature/<NN>-<nazwa>` i dokładną listę plików.
 *Sprzątanie* (`git branch -d` pustej lub scalonej gałęzi, np. zadanie zamknięte bez zmian) — tylko po zgodzie autora.
 Nie wykonujesz `git commit/merge/push` sam — hook to blokuje; „subagent nie może” nie jest powodem, żeby to obchodzić — zgłoś autorowi.
