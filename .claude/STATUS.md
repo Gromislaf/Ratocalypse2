@@ -9,9 +9,11 @@
 
 | | |
 |---|---|
-| Aktywne zadanie | brak |
-| Gałąź | `main` |
-| Czeka na | wybór kolejnego zadania (zamknięte: #35) |
+| Aktywne zadanie | **#36** `PerformanceMonitor` pokazuje DrawCalls/Batches = −1 w buildzie Development — prawdopodobnie API profilowania niedostępne poza Edytorem. Odtworzenie: build Development → laboratorium VFX 2026-11-14; czy edytor też pokazuje −1 — do sprawdzenia (S) |
+| Gałąź | `feature/36-performance-monitor-build` |
+| Etap | 6+7 — commit |
+| Czeka na | akceptacja commita przez autora |
+| Plan | `.claude/plans/task-36-performance-monitor-build.md` |
 
 Następne w kolejce: **#26** Assembly Definitions + struktura testów (pełny, Z3) · **#25** Plik akcji Input Systemu (5 plików + mapa `Debug`) (pełny, Z14) · **#32** `InventoryUI.Toggle` odpytuje `Keyboard.current` bezpośrednio — Z14 (refaktor, Z14). Pełna kolejka: `/stan`.
 Strefy czasowe: brak.
@@ -23,6 +25,9 @@ Strefy czasowe: brak.
 
 | Data | Etap | Zdarzenie / decyzja |
 |---|---|---|
+| 2026-12-31 | 2 — plan | FMOD 2.03: Building.unity (nowe nazwy pól StudioEventEmitter) + fmodstudio.dll.meta wchodzą do commita #36 jako osobny punkt; ostrzeżenie 'plik spoza planu' w kontroli commita oczekiwane |
+| 2026-12-31 | 3a — kod (faza 1: diagnostyka) | Zwiad: capacity w StartNew — SPRZECZNOŚĆ (zwiadowca: parametr obowiązkowy; kod l.62-66: kompiluje się bez capacity => ma domyślną wartość); pewne: liczniki Render dostępne w Development player — log z fazy 1 rozstrzygnie |
+| 2027-01-01 | 6+7 — commit | PT-36-3 ✅: Profiler w buildzie: Standard 815, SRP Batcher 2840, BRG 0 (suma 3655 ≈ nakładka 3658); Frame Debugger: 890 zdarzeń = ~820 zwykłych rysowań (≈ Standard 815) + 69 partii SRP zawierających 1–100 rysowań każda (średnio ~41). Frame Debugger liczy zdarzenia, nie rysowania — definicja z decyzje.md zweryfikowana. Player.log: brak ostrzeżenia [PerfMonitor] — wszystkie 6 liczników Valid w buildzie |
 
 ---
 
@@ -52,6 +57,8 @@ Kolejność = priorytet. Numery z przeglądu zasad (2026-10-25/26). Faza A roadm
 | 29  | Kontrole automatyczne — reszta: struktura plików (folder vs `struktura-projektu.md`)                                                                                                                           | konfiguracja              | Z11.6        | jakość kodu i UnityEditor — w poprawce 3.1                                 |
 | 34  | Brakujące skrypty: `Player Variant.prefab` (po usunięciu `test_HP.cs`, commit 16da113) i `Female B (1)` w scenie (skrypt z paczki Cartoon Heroes) — usuń wyłączone komponenty z prefabu/sceny, nie z paczki  | bugfix                    | Z12          | ostrzeżenie przy każdym Play; niekrytyczne. Odtworzenie: Play mode → konsola |
 | 36  | `PerformanceMonitor` pokazuje DrawCalls/Batches = −1 w buildzie Development — prawdopodobnie API profilowania niedostępne poza Edytorem. Odtworzenie: build Development → laboratorium VFX 2026-11-14; czy edytor też pokazuje −1 — do sprawdzenia | bugfix | Z10.2/GDD-OPT | stary błąd; niekrytyczne do czasu serii pomiarów |
+| 37  | Metodologia #19–#21: Batches nie obejmują partii SRP Batchera — w tej klatce 69 partii SRP (1–100 rysowań każda) niezliczanych w liczniku Batches; korekta metodologii GDD-OPT-001 | dokumentacja | Z10.2 | odkryte przy #36 |
+| 38  | Bugfix: Player.log buildu 2× „Failed to create agent because there is no valid NavMesh" przy starcie | bugfix | — | niekrytyczne; odkryte przy #36 |
 
 ---
 
